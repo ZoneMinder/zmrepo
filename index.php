@@ -107,7 +107,7 @@ $folders = package_folders($root);
     <li><a href="/<?= $kind, '/', $h($branch) ?>/"><?= $kind === 'debian' ? 'Debian and Ubuntu' : 'Fedora and EL', ', ',
       $h(match (true) {
         $branch === 'master' => 'development',
-        str_starts_with($branch, 'proposed-') => 'unreleased ' . substr($branch, 9) . ' fixes',
+        str_starts_with($branch, 'proposed-') => substr($branch, 9) . ' test builds',
         default => str_replace('-', ' ', $branch),
       }) ?></a></li>
 <?php endforeach ?>
