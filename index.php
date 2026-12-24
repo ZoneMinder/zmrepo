@@ -105,7 +105,11 @@ $folders = package_folders($root);
   <ul class="folders">
 <?php foreach ($folders as [$kind, $branch]): ?>
     <li><a href="/<?= $kind, '/', $h($branch) ?>/"><?= $kind === 'debian' ? 'Debian and Ubuntu' : 'Fedora and EL', ', ',
-      $h($branch === 'master' ? 'development' : str_replace('-', ' ', $branch)) ?></a></li>
+      $h(match (true) {
+        $branch === 'master' => 'development',
+        str_starts_with($branch, 'proposed-') => 'unreleased ' . substr($branch, 9) . ' fixes',
+        default => str_replace('-', ' ', $branch),
+      }) ?></a></li>
 <?php endforeach ?>
   </ul>
   <p>Other pages can read the same list from <a href="/packages.php">packages.php</a>.</p>
